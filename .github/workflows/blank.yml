@@ -24,14 +24,20 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
           cache: gradle
 
+      # v4 no longer tries to install Google's retired "tools" SDK package.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools"
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses >/dev/null || true
+      # This project compiles against Android API 37 and AGP 9.1.1 defaults
+      # to Build Tools 36.0.0.
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-37" "build-tools;36.0.0"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
@@ -42,7 +48,7 @@ jobs:
       - name: Verify APK was generated
         shell: bash
         run: |
-          echo "Searching for APK files..."
+          echo "APK files found:"
           find app/build/outputs -type f -name '*.apk' -print
           APK_PATH="$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
           if [[ -z "$APK_PATH" ]]; then
