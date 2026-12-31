@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">رسیدبان</string>
+    <string name="app_subtitle">تایید پرداخت کارت به کارت و وب‌هوک ربات تلگرام</string>
+
+    <!-- Navigation tabs -->
+    <string name="nav_dashboard">داشبورد</string>
+    <string name="nav_orders_logs">سفارش‌ها و پیامک‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Dashboard -->
+    <string name="status_webhook_ready">وب‌هوک ربات آماده ارسال است</string>
+    <string name="status_webhook_unconfigured">نشانی وب‌هوک ربات هنوز تنظیم نشده است</string>
+    <string name="status_configure_now">تنظیم وب‌هوک</string>
+    <string name="stat_sent_count">ارسال موفق</string>
+    <string name="stat_pending_orders">در انتظار واریز</string>
+    <string name="stat_confirmed_orders">تایید شده</string>
+
+    <!-- Relay Card -->
+    <string name="relay_card_title">بررسی و ارسال پیامک واریز</string>
+    <string name="relay_card_subtitle">پیامک بانکی را از کلیپ‌بورد جای‌گذاری کنید یا از برنامه پیامک‌ها به رسیدبان اشتراک بگذارید</string>
+    <string name="action_paste_clipboard">جای‌گذاری از کلیپ‌بورد</string>
+    <string name="action_clear">پاک کردن</string>
+    <string name="label_sms_sender">سرشماره یا نام بانک (اختیاری)</string>
+    <string name="placeholder_sms_sender">مثلاً: BankMellat یا 98200033</string>
+    <string name="label_sms_body">متن پیامک بانکی</string>
+    <string name="placeholder_sms_body">متن پیامک واریز بانک را اینجا وارد یا جای‌گذاری کنید...</string>
+    <string name="action_filter_and_send">فیلتر هوشمند و ارسال به ربات</string>
+    <string name="action_sending">در حال ارسال...</string>
+
+    <!-- Live parser badges -->
+    <string name="badge_bank_detected">بانک %1$s</string>
+    <string name="badge_bank_unknown">بانک شناسایی نشد</string>
+    <string name="badge_deposit_valid">واریز معتبر</string>
+    <string name="badge_not_deposit">غیر واریزی (رد می‌شود)</string>
+    <string name="badge_amount_toman">%1$s تومان</string>
+    <string name="badge_amount_rial_converted">%1$s ریال ← %2$s تومان</string>
+    <string name="recent_relays_title">آخرین واریزهای ثبت‌شده</string>
+    <string name="view_all">مشاهده همه</string>
+    <string name="empty_recent_relays">هنوز پیامک واریزی ثبت نشده است. متن پیامک بانکی را جای‌گذاری کنید یا از منوی اشتراک‌گذاری گوشی بفرستید.</string>
+
+    <!-- Orders & Logs -->
+    <string name="segment_orders">سفارش‌ها</string>
+    <string name="segment_sms_logs">گزارش پیامک‌ها</string>
+    <string name="filter_all">همه</string>
+    <string name="filter_pending">در انتظار</string>
+    <string name="filter_confirmed">تایید شده</string>
+    <string name="filter_cancelled">لغو شده</string>
+    <string name="filter_sent">ارسال شده</string>
+    <string name="filter_failed">ناموفق</string>
+    <string name="filter_filtered">فیلتر شده</string>
+
+    <!-- Order Actions -->
+    <string name="action_new_order">سفارش جدید</string>
+    <string name="action_paid_check">واریز کردم / بررسی</string>
+    <string name="action_edit_amount">ویرایش مبلغ</string>
+    <string name="action_cancel_order">لغو</string>
+    <string name="action_copy_invoice">کپی فاکتور</string>
+    <string name="action_retry_webhook">ارسال مجدد</string>
+    <string name="dialog_new_order_title">صدور فاکتور با مبلغ یکتا</string>
+    <string name="dialog_edit_order_title">ویرایش مبلغ سفارش</string>
+    <string name="label_customer_name">نام خریدار</string>
+    <string name="label_telegram_username">یوزرنیم تلگرام</string>
+    <string name="label_base_amount_toman">مبلغ پایه (تومان)</string>
+    <string name="label_unique_amount_preview">مبلغ یکتا برای شناسایی دقیق: %1$s تومان</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="empty_orders">سفارشی ثبت نشده است. با دکمه «سفارش جدید» یک فاکتور با مبلغ یکتا بسازید تا با پیامک واریز تطبیق داده شود.</string>
+    <string name="empty_sms_logs">هیچ پیامکی در پایگاه داده محلی SQLite ثبت نشده است.</string>
+
+    <!-- Settings -->
+    <string name="settings_webhook_title">اتصال به وب‌هوک ربات تلگرام</string>
+    <string name="settings_webhook_desc">پیامک‌های واریز معتبر با هدر امنیتی X-Secret-Key و فرمت JSON به این نشانی ارسال می‌شوند.</string>
+    <string name="label_webhook_url">نشانی وب‌هوک (Webhook URL)</string>
+    <string name="label_secret_key">کلید رمزنگاری مشترک (X-Secret-Key)</string>
+    <string name="action_save_settings">ذخیره تنظیمات</string>
+    <string name="action_test_webhook">تست اتصال وب‌هوک</string>
+    <string name="action_generate_secret">تولید کلید امن</string>
+    <string name="toggle_auto_send_share">ارسال خودکار هنگام اشتراک‌گذاری پیامک</string>
+    <string name="toggle_auto_send_share_desc">با انتخاب «رسیدبان» از منوی اشتراک‌گذاری پیامک، در صورت تایید فیلتر بانکی بلافاصله به ربات ارسال شود.</string>
+    <string name="settings_banks_title">بانک‌های ایرانی پشتیبانی‌شده (%1$d بانک)</string>
+    <string name="label_custom_keywords">کلیدواژه‌های بانکی دلخواه (با ویرگول جدا کنید)</string>
+    <string name="settings_privacy_title">حریم خصوصی و نحوه ارسال پیامک</string>
+    <string name="settings_privacy_body">رسیدبان هیچ دسترسی پس‌زمینه به صندوق پیامک‌های شما ندارد و پیامک‌های شخصی یا تبلیغاتی هرگز خوانده و ارسال نمی‌شوند. برای تایید هر واریز کافی است متن پیامک بانکی را به رسیدبان اشتراک بگذارید یا از کلیپ‌بورد جای‌گذاری کنید.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_toggle_secret">نمایش یا مخفی کردن کلید امنیتی</string>
+    <string name="cd_delete_item">حذف مورد</string>
+    <string name="cd_copy_invoice">کپی متن فاکتور</string>
+    <string name="cd_bank_verified">وضعیت تایید بانکی</string>
+    <string name="cd_share_badge">دریافت از منوی اشتراک‌گذاری</string>
+</resources>

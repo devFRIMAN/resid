@@ -1,0 +1,6 @@
+{
+  "name": "رسیدبان",
+  "description": "اپلیکیشن همراه تایید پرداخت کارت به کارت، فیلتر هوشمند پیامک‌های واریز بانک‌های ایرانی و ارسال امن به وب‌هوک ربات تلگرام",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
