@@ -27,17 +27,33 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      # v4 no longer tries to install Google's retired "tools" SDK package.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools"
 
-      # This project compiles against Android API 37.0 and AGP 9.1.1 defaults
-      # to Build Tools 36.0.0.
       - name: Install required Android SDK packages
         run: |
           sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"
+
+      # app/build.gradle.kts explicitly signs debug builds with
+      # rootDir/debug.keystore and these credentials. Generate it in CI.
+      - name: Generate debug keystore
+        shell: bash
+        run: |
+          if [[ ! -f debug.keystore ]]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          test -s debug.keystore
+          keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
